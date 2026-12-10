@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pipeline Pulse - Automated CI/CD Deployment Dashboard">
+    <title>Pipeline Pulse | Deployment Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <div>
+                <h2>Pipeline Pulse</h2>
+                <span>DEPLOYMENT CENTER</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav>
+            <a class="nav-link active" href="#overview">▦ <span>Overview</span></a>
+            <a class="nav-link" href="#pipeline">⑂ <span>CI/CD Pipeline</span></a>
+            <a class="nav-link" href="#deployment">⇧ <span>Deployments</span></a>
+            <a class="nav-link" href="#system">◉ <span>System Health</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-indicator"><span></span> System operational</div>
+            <p>Pipeline Pulse v1.0.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">DEVELOPER WORKSPACE / OVERVIEW</p>
+                <h1>Deployment Dashboard</h1>
+            </div>
+            <div class="topbar-right">
+                <span class="environment">● DEVELOPMENT</span>
+                <div class="avatar">S</div>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow light">YOUR CI/CD CONTROL CENTER</p>
+                <h2>Build. Test. Deploy. Repeat.</h2>
+                <p>Monitor your application and automate every deployment with confidence.</p>
+            </div>
+            <div class="welcome-symbol">↗</div>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <h2>Application overview</h2>
+                <p>A quick look at your deployment environment.</p>
+            </div>
+            <span class="live-label"><span></span> LIVE STATUS</span>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-top"><span>Application status</span><span class="stat-icon purple">◉</span></div>
+                <h3 id="app-status">Checking...</h3>
+                <p id="app-message">Connecting to backend</p>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>Application version</span><span class="stat-icon blue">⌘</span></div>
+                <h3 id="app-version">1.0.0</h3>
+                <p>Current release</p>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>Runtime environment</span><span class="stat-icon orange">⌁</span></div>
+                <h3 id="app-environment">Loading...</h3>
+                <p>Backend environment</p>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>Technology stack</span><span class="stat-icon green">⌘</span></div>
+                <h3>Node.js</h3>
+                <p>Express · Docker · GitHub Actions</p>
+            </article>
+        </section>
+
+        <section class="content-grid" id="pipeline">
+            <article class="panel pipeline-panel">
+                <div class="panel-heading">
+                    <div><h2>CI/CD Pipeline</h2><p>Your automated delivery workflow</p></div>
+                    <span class="tag">WORKFLOW</span>
+                </div>
+                <div class="pipeline-flow">
+                    <div class="pipeline-step">
+                        <div class="step-icon">↥</div>
+                        <h3>Code Push</h3>
+                        <p>GitHub</p>
+                        <span class="step-status">SOURCE</span>
+                    </div>
+                    <div class="connector"></div>
+                    <div class="pipeline-step">
+                        <div class="step-icon">✓</div>
+                        <h3>Test</h3>
+                        <p>Jest</p>
+                        <span class="step-status">VALIDATE</span>
+                    </div>
+                    <div class="connector"></div>
+                    <div class="pipeline-step">
+                        <div class="step-icon">▣</div>
+                        <h3>Build</h3>
+                        <p>Docker</p>
+                        <span class="step-status">PACKAGE</span>
+                    </div>
+                    <div class="connector"></div>
+                    <div class="pipeline-step">
+                        <div class="step-icon">⇧</div>
+                        <h3>Deploy</h3>
+                        <p>Docker Hub</p>
+                        <span class="step-status">PUBLISH</span>
+                    </div>
+                </div>
+                <div class="pipeline-note">
+                    <span class="note-icon">i</span>
+                    <p>Pipeline execution will be automated through GitHub Actions whenever code is pushed to the main branch.</p>
+                </div>
+            </article>
+
+            <article class="panel health-panel" id="system">
+                <div class="panel-heading">
+                    <div><h2>System health</h2><p>Live backend connection</p></div>
+                    <span class="health-dot"></span>
+                </div>
+                <div class="health-main">
+                    <div class="health-ring"><span>✓</span></div>
+                    <h3 id="health-heading">Checking health</h3>
+                    <p id="health-description">Waiting for server response</p>
+                </div>
+                <div class="health-detail">
+                    <div><span>API endpoint</span><strong>/api/health</strong></div>
+                    <div><span>HTTP response</span><strong id="http-status">Pending</strong></div>
+                    <div><span>Last checked</span><strong id="last-checked">--</strong></div>
+                </div>
+                <button class="refresh-btn" id="refresh-btn">↻ Refresh status</button>
+            </article>
+        </section>
+
+        <section class="panel deployment-panel" id="deployment">
+            <div class="panel-heading">
+                <div><h2>Deployment activity</h2><p>Project configuration and delivery details</p></div>
+                <span class="tag">PROJECT INFO</span>
+            </div>
+            <div class="deployment-table">
+                <div class="table-row table-header"><span>COMPONENT</span><span>TECHNOLOGY</span><span>STATUS</span></div>
+                <div class="table-row"><span>Backend API</span><span>Node.js + Express</span><span class="table-status">● Connected</span></div>
+                <div class="table-row"><span>Automated testing</span><span>Jest + Supertest</span><span class="table-status">● Tests configured</span></div>
+                <div class="table-row"><span>Containerization</span><span>Docker</span><span class="pending-status">○ Next stage</span></div>
+                <div class="table-row"><span>CI/CD automation</span><span>GitHub Actions</span><span class="pending-status">○ Next stage</span></div>
+            </div>
+        </section>
+
+        <footer>
+            <span>© 2026 Pipeline Pulse</span>
+            <span>Built for automated application delivery</span>
+        </footer>
+    </main>
+</body>
+</html>
