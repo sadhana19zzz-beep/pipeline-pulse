@@ -24,7 +24,7 @@ app.get("/api/health", (req, res) => {
 app.get("/api/info", (req, res) => {
     res.json({
         name: "Pipeline Pulse",
-        version: "1.0.0",
+        version: "1.0.1",
         technology: ["Node.js", "Express", "Docker"],
         purpose: "Automated CI/CD deployment demonstration"
     });
